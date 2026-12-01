@@ -23,7 +23,10 @@ export function FamilyCustodyExplorer() {
   const totalLoans = rows
     .filter((r) => r.category === 'LIABILITY')
     .reduce((sum, r) => sum + r.currentLakhs, 0);
-  const registeredCount = rows.filter((r) => r.nomineeStatus === 'REGISTERED').length;
+  const nomineeApplicableRows = rows.filter((r) => r.nomineeStatus !== 'NOT_APPLICABLE');
+  const registeredCount = nomineeApplicableRows.filter(
+    (r) => r.nomineeStatus === 'REGISTERED'
+  ).length;
 
   return (
     <div className="space-y-4">
@@ -98,15 +101,19 @@ export function FamilyCustodyExplorer() {
                     </div>
                   </td>
                   <td className="py-2.5 px-3.5">
-                    <span
-                      className={`font-semibold ${
-                        h.nomineeStatus === 'REGISTERED'
-                          ? 'text-[#0F766E] dark:text-[#2DD4BF]'
-                          : 'text-[#B87D0B] dark:text-[#F5C14A]'
-                      }`}
-                    >
-                      {h.nomineeStatus === 'REGISTERED' ? 'Registered' : 'Not Registered'}
-                    </span>
+                    {h.nomineeStatus === 'NOT_APPLICABLE' ? (
+                      <span className="text-[#6B5E52] dark:text-[#9BB3C7]">—</span>
+                    ) : (
+                      <span
+                        className={`font-semibold ${
+                          h.nomineeStatus === 'REGISTERED'
+                            ? 'text-[#0F766E] dark:text-[#2DD4BF]'
+                            : 'text-[#B87D0B] dark:text-[#F5C14A]'
+                        }`}
+                      >
+                        {h.nomineeStatus === 'REGISTERED' ? 'Registered' : 'Not Registered'}
+                      </span>
+                    )}
                   </td>
                   <td className="py-2.5 px-3.5 text-right">
                     <div
@@ -134,9 +141,9 @@ export function FamilyCustodyExplorer() {
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl bg-white dark:bg-[#0C1C2C] border border-[#E3D9C8] dark:border-[#1C374F] px-4 py-3 text-xs">
         <div className="text-[#6B5E52] dark:text-[#9BB3C7]">
           <span className="font-semibold text-[#1C1917] dark:text-[#F4F7FB]">
-            {registeredCount}/{rows.length}
+            {registeredCount}/{nomineeApplicableRows.length}
           </span>{' '}
-          items have a nominee registered · Assets{' '}
+          financial accounts have a nominee · Assets{' '}
           <span className="font-mono tabular-nums font-semibold text-[#1C1917] dark:text-[#F4F7FB]">
             {formatInrLakhs(totalAssets)}
           </span>{' '}

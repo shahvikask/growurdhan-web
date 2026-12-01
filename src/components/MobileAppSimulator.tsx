@@ -461,6 +461,11 @@ export function MobileAppSimulator({
                               {isLiability ? '-' : ''}
                               {formatInrLakhs(h.currentLakhs, hideMode)}
                             </div>
+                            {h.coverNote && (
+                              <div className="text-[9px] font-semibold text-[#10B981] mt-0.5">
+                                {hideMode ? 'Cover hidden' : h.coverNote}
+                              </div>
+                            )}
                             <ChevronRight className="w-3.5 h-3.5 text-[#6B5E52] dark:text-[#9BB3C7] ml-auto mt-1" />
                           </div>
                         </button>
@@ -715,7 +720,9 @@ export function MobileAppSimulator({
                 {/* Nominee Check List */}
                 <div className="rounded-xl bg-white dark:bg-[#102536] border border-[#E3D9C8] dark:border-[#1C374F] p-3 space-y-1.5">
                   <div className="text-xs font-semibold">Nominee Status Check</div>
-                  {SYNTHETIC_HOLDINGS.slice(0, 4).map((h) => (
+                  {SYNTHETIC_HOLDINGS.filter((h) => h.nomineeStatus !== 'NOT_APPLICABLE')
+                    .slice(0, 4)
+                    .map((h) => (
                     <div
                       key={h.id}
                       className="flex items-center justify-between gap-2 text-[10px] pt-1 border-t border-[#E3D9C8]/50 dark:border-[#1C374F]"
@@ -823,20 +830,30 @@ export function MobileAppSimulator({
                     <dt className="text-[#6B5E52] dark:text-[#9BB3C7]">Reference</dt>
                     <dd className="font-mono text-right">{selectedHolding.folioOrRef}</dd>
                   </div>
-                  <div className="flex justify-between gap-2">
-                    <dt className="text-[#6B5E52] dark:text-[#9BB3C7]">Nominee Status</dt>
-                    <dd
-                      className={`font-semibold ${
-                        selectedHolding.nomineeStatus === 'REGISTERED'
-                          ? 'text-[#0F766E] dark:text-[#2DD4BF]'
-                          : 'text-[#B87D0B] dark:text-[#F5C14A]'
-                      }`}
-                    >
-                      {selectedHolding.nomineeStatus === 'REGISTERED'
-                        ? 'Registered'
-                        : 'Not Registered'}
-                    </dd>
-                  </div>
+                  {selectedHolding.coverNote && (
+                    <div className="flex justify-between gap-2">
+                      <dt className="text-[#6B5E52] dark:text-[#9BB3C7]">Policy Cover</dt>
+                      <dd className="font-semibold text-right text-[#0F766E] dark:text-[#2DD4BF]">
+                        {selectedHolding.coverNote}
+                      </dd>
+                    </div>
+                  )}
+                  {selectedHolding.nomineeStatus !== 'NOT_APPLICABLE' && (
+                    <div className="flex justify-between gap-2">
+                      <dt className="text-[#6B5E52] dark:text-[#9BB3C7]">Nominee Status</dt>
+                      <dd
+                        className={`font-semibold ${
+                          selectedHolding.nomineeStatus === 'REGISTERED'
+                            ? 'text-[#0F766E] dark:text-[#2DD4BF]'
+                            : 'text-[#B87D0B] dark:text-[#F5C14A]'
+                        }`}
+                      >
+                        {selectedHolding.nomineeStatus === 'REGISTERED'
+                          ? 'Registered'
+                          : 'Not Registered'}
+                      </dd>
+                    </div>
+                  )}
                   {selectedHolding.emiDueDay && (
                     <div className="flex justify-between gap-2">
                       <dt className="text-[#6B5E52] dark:text-[#9BB3C7]">Monthly EMI Date</dt>
@@ -848,16 +865,23 @@ export function MobileAppSimulator({
             </div>
           )}
 
-          {/* Instant App Lock Screen */}
+          {/* Instant App Lock Screen with Read-Only Primary Identity */}
           {vaultLocked && (
             <div className="absolute inset-0 z-40 bg-[#07131F] text-[#F4F7FB] flex flex-col items-center justify-center p-6 text-center space-y-4">
-              <BrandMark size={48} />
+              <BrandMark size={56} className="rounded-xl" />
               <div className="space-y-1">
                 <div className="text-base font-bold">App Locked</div>
                 <p className="text-xs text-[#9BB3C7] leading-relaxed">
                   All family balances, PAN numbers, and temporary Gmail access are cleared from
                   screen memory.
                 </p>
+              </div>
+              <div className="w-full rounded-xl bg-[#0C1C2C] border border-[#1C374F] px-3.5 py-2.5 text-left">
+                <div className="text-[10px] text-[#9BB3C7]">Primary Account</div>
+                <div className="text-xs font-bold text-white mt-0.5">Aarav Sharma</div>
+                <div className="text-[11px] font-mono text-[#2DD4BF] truncate">
+                  aarav.family@example.com
+                </div>
               </div>
               <button
                 type="button"
@@ -868,7 +892,7 @@ export function MobileAppSimulator({
                 <span>Unlock Sample Preview</span>
               </button>
               <div className="text-[10px] text-[#9BB3C7]">
-                Locked privately on your phone · Zero cloud copy
+                Locked on your phone · Encrypted folder backup ready
               </div>
             </div>
           )}

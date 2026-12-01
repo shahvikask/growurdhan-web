@@ -5,10 +5,14 @@ export type AssetCategoryId =
   | 'EQUITY'
   | 'MUTUAL_FUNDS'
   | 'GOLD_SGB'
-  | 'FIXED_INCOME'
+  | 'BANK_DEPOSITS'
+  | 'GOVT_SAVINGS_PENSION'
+  | 'BONDS_FIXED_INCOME'
   | 'REAL_ESTATE'
-  | 'CASH_BANK'
+  | 'PROPERTY_SECURITIES'
   | 'SPECIALISED'
+  | 'INSURANCE_ANNUITIES'
+  | 'CASH_BANK'
   | 'LIABILITY';
 
 export interface AssetCategoryMeta {
@@ -16,6 +20,7 @@ export interface AssetCategoryMeta {
   label: string;
   shortLabel: string;
   colorHex: string;
+  productCount: number;
   valuationMode: string;
   subcategories: string[];
   description: string;
@@ -28,6 +33,7 @@ export interface FamilyMemberProfile {
   entityType: 'INDIVIDUAL' | 'HUF' | 'MINOR';
   guardianName?: string;
   isPrimaryOwner?: boolean;
+  email?: string;
   panMasked: string;
   casId?: string;
   pranMasked?: string;
@@ -37,7 +43,7 @@ export interface FamilyMemberProfile {
 }
 
 export type CostBasisType = 'KNOWN' | 'UNKNOWN';
-export type NomineeStatus = 'REGISTERED' | 'NOT_REGISTERED';
+export type NomineeStatus = 'REGISTERED' | 'NOT_REGISTERED' | 'NOT_APPLICABLE';
 
 export interface SyntheticHolding {
   id: string;
@@ -47,8 +53,6 @@ export interface SyntheticHolding {
   ownerId: OwnerId;
   custodyLabel: string;
   folioOrRef: string;
-  isin?: string;
-  rtaSchemeCode?: string;
   currentLakhs: number;
   investedLakhs?: number;
   costBasis: CostBasisType;
@@ -58,6 +62,7 @@ export interface SyntheticHolding {
   linkedPropertyId?: string;
   emiDueDay?: number;
   interestRatePercent?: string;
+  coverNote?: string;
   latestStatementSource?: 'CDSL' | 'NSDL' | 'CAMS' | 'KFINTECH' | 'NPS';
 }
 
@@ -83,7 +88,7 @@ export interface GuideArticle {
 
 export interface FaqItem {
   id: string;
-  group: 'Basics' | 'Statements & Gmail' | 'Privacy & Safety' | 'Pricing & Plans' | 'Availability';
+  group: 'Basics' | 'Statements & Gmail' | 'Privacy & Backup' | 'Pricing & Plans' | 'Availability';
   question: string;
   answer: string;
 }
@@ -107,84 +112,131 @@ export const ASSET_CATEGORIES: AssetCategoryMeta[] = [
     label: 'Shares & ETFs',
     shortLabel: 'Shares',
     colorHex: '#38BDF8',
+    productCount: 3,
     valuationMode: 'Shares × Price',
     subcategories: ['Indian Listed Stocks', 'ETFs', 'Global Stocks'],
-    description: 'Track all NSE and BSE shares and ETFs with automatic official daily closing prices.',
+    description: 'Track NSE and BSE shares and ETFs with automatic official daily closing prices.',
   },
   {
     id: 'MUTUAL_FUNDS',
     label: 'Mutual Funds',
     shortLabel: 'Mutual Funds',
     colorHex: '#818CF8',
+    productCount: 4,
     valuationMode: 'Units × NAV',
     subcategories: ['Equity Direct & Regular', 'Hybrid & Debt', 'ELSS Tax Saver', 'Index Funds'],
     description:
-      'Keep both regular folios and Demat mutual funds neatly grouped by fund house with daily AMFI NAV updates.',
+      'Keep regular folios and Demat mutual funds neatly grouped by fund house with daily AMFI NAV updates.',
   },
   {
     id: 'GOLD_SGB',
-    label: 'Gold & SGB',
-    shortLabel: 'Gold & SGB',
+    label: 'Gold & Precious Metals',
+    shortLabel: 'Gold & Metals',
     colorHex: '#F5C14A',
+    productCount: 7,
     valuationMode: 'Grams × Rate',
-    subcategories: ['Sovereign Gold Bond', 'Physical Gold (24K/22K)', 'Digital Gold'],
+    subcategories: ['Gold Jewellery', 'Coins & Bars', 'Sovereign Gold Bond', 'Digital Gold & Silver'],
     description:
-      'Enter gold weight in grams and track Sovereign Gold Bond interest dates, maturity dates, and hallmark jewellery.',
+      'Track jewellery, coins, bars, digital gold, silver, SGB interest dates, and Electronic Gold Receipts.',
   },
   {
-    id: 'FIXED_INCOME',
-    label: 'Savings & Fixed Income',
-    shortLabel: 'Fixed Income',
+    id: 'BANK_DEPOSITS',
+    label: 'Bank Deposits & Savings',
+    shortLabel: 'Bank Deposits',
     colorHex: '#34D399',
-    valuationMode: 'Balance & Rate',
-    subcategories: [
-      'PPF & EPF',
-      'NPS Tier I & II',
-      'Sukanya Samriddhi (SSY)',
-      'Bank FD & RD',
-      'Post Office & RBI Bonds',
-    ],
+    productCount: 5,
+    valuationMode: 'Deposit & Rate',
+    subcategories: ['Bank FD (Regular / NRE / NRO / FCNR)', 'Corporate & NBFC FD', 'Bank RD', 'Post Office RD & TD'],
     description:
-      'Simply record your current balance and interest rate — GrowUrDhan tracks upcoming interest dates for you.',
+      'Record regular, tax-saving, NRE/NRO/FCNR deposits, NBFC FDs, and Post Office time or recurring deposits.',
+  },
+  {
+    id: 'GOVT_SAVINGS_PENSION',
+    label: 'Govt Savings & Pension',
+    shortLabel: 'Govt & Pension',
+    colorHex: '#14B8A6',
+    productCount: 11,
+    valuationMode: 'Balance & Rate',
+    subcategories: ['PPF · EPF · VPF', 'Sukanya Samriddhi', 'SCSS · POMIS · NSC · KVP', 'NPS & Atal Pension'],
+    description:
+      'Dedicated forms for PPF, EPF, VPF, Sukanya Samriddhi, Senior Citizens Savings, NPS Tier I/II, and APY.',
+  },
+  {
+    id: 'BONDS_FIXED_INCOME',
+    label: 'Bonds & Fixed Income',
+    shortLabel: 'Bonds',
+    colorHex: '#0EA5E9',
+    productCount: 7,
+    valuationMode: 'Value / Coupon',
+    subcategories: ['G-Sec & SDL', 'Treasury Bills (T-Bills)', 'Corporate Bonds & NCDs', 'RBI Floating Rate Bonds'],
+    description:
+      'Track government securities, zero-coupon T-Bills, corporate bonds, NCDs, and RBI Floating Rate Bonds.',
   },
   {
     id: 'REAL_ESTATE',
-    label: 'Property & Real Estate',
+    label: 'Real Estate & Property',
     shortLabel: 'Property',
     colorHex: '#C084FC',
+    productCount: 8,
     valuationMode: 'Property Value',
-    subcategories: ['Home / Flat', 'Commercial', 'Plot / Land', 'REIT & InvIT'],
+    subcategories: ['Home / Flat', 'Commercial & Industrial', 'Plot & Agricultural Land', 'Rental & Under-Construction'],
     description:
-      'Record your share of ownership, rental income, and see your true home equity after subtracting any linked home loan.',
+      'Record ownership share, rental income, and see your true home equity after subtracting any linked home loan.',
+  },
+  {
+    id: 'PROPERTY_SECURITIES',
+    label: 'Property Securities',
+    shortLabel: 'REIT / InvIT',
+    colorHex: '#A855F7',
+    productCount: 3,
+    valuationMode: 'Units × Price',
+    subcategories: ['REIT', 'Small & Medium REIT (SM REIT)', 'InvIT'],
+    description:
+      'Dedicated unit-based tracking for exchange-listed REITs, SM REITs, and Infrastructure Investment Trusts.',
+  },
+  {
+    id: 'SPECIALISED',
+    label: 'Alternative Investments',
+    shortLabel: 'Alternative',
+    colorHex: '#F472B6',
+    productCount: 9,
+    valuationMode: 'Value / Units',
+    subcategories: ['AIF (Cat I / II / III)', 'PMS', 'Unlisted & Pre-IPO', 'ESOP · RSU · P2P'],
+    description:
+      'Tailored forms for PMS portfolios, AIF commitments, unlisted or Pre-IPO shares, ESOPs, RSUs, and private lending.',
+  },
+  {
+    id: 'INSURANCE_ANNUITIES',
+    label: 'Insurance & Annuities',
+    shortLabel: 'Insurance',
+    colorHex: '#FB923C',
+    productCount: 10,
+    valuationMode: 'Fund / Cover',
+    subcategories: ['Term Insurance', 'ULIP & Endowment', 'Money-Back & Whole Life', 'Pension & Annuities'],
+    description:
+      'Track policy cover for your family clearly while keeping Term Insurance separate from your investment net worth.',
   },
   {
     id: 'CASH_BANK',
     label: 'Cash & Bank Accounts',
     shortLabel: 'Cash & Bank',
     colorHex: '#22D3EE',
+    productCount: 10,
     valuationMode: 'Account Balance',
-    subcategories: ['Savings Account', 'Current Account', 'Emergency Cash'],
-    description: 'Record bank and emergency balances directly in rupees — quick, clean, and fuss-free.',
-  },
-  {
-    id: 'SPECIALISED',
-    label: 'Special Investments',
-    shortLabel: 'Specialised',
-    colorHex: '#F472B6',
-    valuationMode: 'Current Value',
-    subcategories: ['PMS', 'AIF', 'Unlisted Shares', 'Company ESOPs'],
+    subcategories: ['Savings & Current', 'NRE · NRO · RFC · Forex', 'Post Office Savings', 'Wallets & Physical Cash'],
     description:
-      'Simple tailored fields for PMS portfolios, AIF commitments, unlisted shares, and employee ESOPs.',
+      'Record Indian savings, NRE/NRO/foreign currency accounts, Post Office savings, wallets, and emergency cash.',
   },
   {
     id: 'LIABILITY',
     label: 'Loans & Liabilities',
     shortLabel: 'Loans',
     colorHex: '#FB7185',
+    productCount: 11,
     valuationMode: 'Pending Balance',
-    subcategories: ['Home Loan', 'Car Loan', 'Education Loan', 'Personal Loan'],
+    subcategories: ['Home & LAP Loans', 'Car · Education · Gold Loan', 'Personal & Business Loan', 'Credit Cards · BNPL · OD'],
     description:
-      'Link a home loan to your property and save your monthly EMI date so upcoming payments appear on your calendar.',
+      'Link a home loan to your property and record monthly EMI dates so every upcoming payment shows on your calendar.',
   },
 ];
 
@@ -195,6 +247,7 @@ export const FAMILY_MEMBERS: FamilyMemberProfile[] = [
     relationship: 'Primary Member',
     entityType: 'INDIVIDUAL',
     isPrimaryOwner: true,
+    email: 'aarav.family@example.com',
     panMasked: 'ABCDE••••F',
     casId: 'AA07970379',
     pranMasked: '1100••••4821',
@@ -247,8 +300,6 @@ export const SYNTHETIC_HOLDINGS: SyntheticHolding[] = [
     ownerId: 'self',
     custodyLabel: 'Nippon India Mutual Fund',
     folioOrRef: 'Folio 499278997181/0',
-    isin: 'INF204K01E54',
-    rtaSchemeCode: 'MCAG',
     currentLakhs: 21.4,
     investedLakhs: 18.2,
     costBasis: 'KNOWN',
@@ -265,8 +316,6 @@ export const SYNTHETIC_HOLDINGS: SyntheticHolding[] = [
     ownerId: 'spouse',
     custodyLabel: 'HDFC Mutual Fund',
     folioOrRef: 'Folio 18429011/42',
-    isin: 'INF179K01XQ0',
-    rtaSchemeCode: '101G',
     currentLakhs: 16.8,
     investedLakhs: 13.4,
     costBasis: 'KNOWN',
@@ -283,7 +332,6 @@ export const SYNTHETIC_HOLDINGS: SyntheticHolding[] = [
     ownerId: 'self',
     custodyLabel: 'CDSL Demat Account',
     folioOrRef: 'Demat ••••4412',
-    isin: 'INE040A01034',
     currentLakhs: 32.5,
     investedLakhs: 26.0,
     costBasis: 'KNOWN',
@@ -300,7 +348,6 @@ export const SYNTHETIC_HOLDINGS: SyntheticHolding[] = [
     ownerId: 'huf',
     custodyLabel: 'NSDL Demat Account',
     folioOrRef: 'Client ••••8819',
-    isin: 'INE002A01018',
     currentLakhs: 24.6,
     costBasis: 'UNKNOWN',
     priceSource: 'BSE Daily Close',
@@ -316,7 +363,6 @@ export const SYNTHETIC_HOLDINGS: SyntheticHolding[] = [
     ownerId: 'spouse',
     custodyLabel: 'CDSL Demat Account',
     folioOrRef: '110g · 2.50% interest',
-    isin: 'IN0020210111',
     currentLakhs: 9.2,
     investedLakhs: 6.1,
     costBasis: 'KNOWN',
@@ -325,9 +371,25 @@ export const SYNTHETIC_HOLDINGS: SyntheticHolding[] = [
     nomineeStatus: 'REGISTERED',
   },
   {
+    id: 'sh-12',
+    name: 'HDFC Bank Cumulative Fixed Deposit',
+    category: 'BANK_DEPOSITS',
+    subcategory: 'Bank Fixed Deposit',
+    ownerId: 'spouse',
+    custodyLabel: 'HDFC Bank',
+    folioOrRef: '7.25% p.a. · Matures 2028',
+    currentLakhs: 10.5,
+    investedLakhs: 9.5,
+    costBasis: 'KNOWN',
+    priceSource: 'Your Valuation',
+    asOfDate: '2026-11-20',
+    nomineeStatus: 'REGISTERED',
+    interestRatePercent: '7.25',
+  },
+  {
     id: 'sh-6',
     name: 'Public Provident Fund (PPF)',
-    category: 'FIXED_INCOME',
+    category: 'GOVT_SAVINGS_PENSION',
     subcategory: 'PPF',
     ownerId: 'self',
     custodyLabel: 'State Bank of India',
@@ -343,7 +405,7 @@ export const SYNTHETIC_HOLDINGS: SyntheticHolding[] = [
   {
     id: 'sh-7',
     name: 'NPS Retirement Account (Tier I)',
-    category: 'FIXED_INCOME',
+    category: 'GOVT_SAVINGS_PENSION',
     subcategory: 'NPS',
     ownerId: 'spouse',
     custodyLabel: 'Protean NPS Account',
@@ -359,7 +421,7 @@ export const SYNTHETIC_HOLDINGS: SyntheticHolding[] = [
   {
     id: 'sh-8',
     name: 'Sukanya Samriddhi Yojana (SSY)',
-    category: 'FIXED_INCOME',
+    category: 'GOVT_SAVINGS_PENSION',
     subcategory: 'Sukanya Samriddhi (SSY)',
     ownerId: 'minor',
     custodyLabel: 'India Post · Guardian: Aarav',
@@ -373,10 +435,25 @@ export const SYNTHETIC_HOLDINGS: SyntheticHolding[] = [
     interestRatePercent: '8.20',
   },
   {
+    id: 'sh-13',
+    name: 'Family Pure Term Life Plan',
+    category: 'INSURANCE_ANNUITIES',
+    subcategory: 'Term Insurance',
+    ownerId: 'self',
+    custodyLabel: 'Life Insurer Policy',
+    folioOrRef: '₹2 Cr Family Cover · ₹0 Wealth',
+    currentLakhs: 0,
+    costBasis: 'KNOWN',
+    priceSource: 'Your Valuation',
+    asOfDate: '2026-11-01',
+    nomineeStatus: 'REGISTERED',
+    coverNote: '₹2 Cr Sum Assured (kept separate from wealth total)',
+  },
+  {
     id: 'sh-9',
     name: 'Family Home — Pune',
     category: 'REAL_ESTATE',
-    subcategory: 'Home / Flat',
+    subcategory: 'Residential Property',
     ownerId: 'self',
     custodyLabel: 'Self-Owned · 100% Share',
     folioOrRef: '1,420 sq ft · Self-occupied',
@@ -385,7 +462,7 @@ export const SYNTHETIC_HOLDINGS: SyntheticHolding[] = [
     costBasis: 'KNOWN',
     priceSource: 'Your Valuation',
     asOfDate: '2026-09-30',
-    nomineeStatus: 'REGISTERED',
+    nomineeStatus: 'NOT_APPLICABLE',
   },
   {
     id: 'sh-10',
@@ -416,7 +493,7 @@ export const SYNTHETIC_HOLDINGS: SyntheticHolding[] = [
     costBasis: 'KNOWN',
     priceSource: 'Your Valuation',
     asOfDate: '2026-11-10',
-    nomineeStatus: 'NOT_REGISTERED',
+    nomineeStatus: 'NOT_APPLICABLE',
     linkedPropertyId: 'sh-9',
     emiDueDay: 10,
     interestRatePercent: '8.55',
@@ -512,6 +589,54 @@ export const UPCOMING_SCHEDULE = [
 
 export const GUIDES: GuideArticle[] = [
   {
+    id: 'encrypted-backup-and-phone-transfer',
+    title: 'How Encrypted Folder Backup & New-Phone Restore works',
+    category: 'Backup & Safety',
+    readTime: '3 min read',
+    summary:
+      'Keep automatic encrypted backups in a folder you choose on your phone, SD card, or USB drive — locked by 4 personal details so switching phones is simple and safe.',
+    sections: [
+      {
+        heading: 'Automatic backups in your own folder — never our servers',
+        paragraphs: [
+          'GrowUrDhan never uploads your family’s wealth to any cloud server and blocks automatic Android cloud backup. Instead, you can open Settings → Encrypted Backup & Restore and pick any folder you own (on your phone, SD card, USB drive, or personal synced folder).',
+          'Once enabled, GrowUrDhan automatically saves a new encrypted backup file (001, 002, 003…) whenever you update your records or change your passcode, and keeps your 5 most recent backups automatically.',
+        ],
+      },
+      {
+        heading: 'Protected by 4 personal details for safe phone-to-phone transfer',
+        paragraphs: [
+          'Even if someone copies your backup file, it cannot be opened without all 4 details of the primary account holder: Primary Email, App Passcode, PAN, and Date of Birth.',
+          'When you move to a new phone, simply set up GrowUrDhan, open Settings → Encrypted Backup & Restore, pick your latest backup file, enter those 4 details, review the summary preview, and restore everything cleanly in one step.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'twelve-categories-indian-products',
+    title: 'All 12 wealth categories & 81 Indian financial products explained',
+    category: 'Investments',
+    readTime: '3 min read',
+    summary:
+      'From PPF, NRE/NRO FDs, and T-Bills to Term Insurance, REITs, Gold Jewellery, and Credit Cards — see how every Indian household product has its own clean, tailored form.',
+    sections: [
+      {
+        heading: 'Tailored forms without confusing clutter',
+        paragraphs: [
+          'Every Indian household holds a different mix of investments. GrowUrDhan organises 81 Indian products across 12 clear categories — with quick search so you can simply type "PPF", "NRE FD", "ULIP", or "Gold Loan" to jump straight to the right form.',
+          'You never have to hunt through long bank dropdowns either — just type the name of your bank, cooperative bank, NBFC, insurer, or post office directly.',
+        ],
+      },
+      {
+        heading: 'Honest insurance & thoughtful nominee tracking',
+        paragraphs: [
+          'Term Insurance records your family’s life cover clearly for peace of mind while keeping ₹0 investment wealth so your net worth is never inflated. Meanwhile, ULIPs and Endowment plans track real fund or surrender value.',
+          'Nominee tracking appears wherever nominees truly apply (bank deposits, mutual funds, shares, PPF/NPS, insurance, bonds) and stays neatly hidden on physical homes, gold jewellery, silver, and cash in hand.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'on-device-cas-parsing',
     title: 'How GrowUrDhan reads your PDF statements safely on your phone',
     category: 'Statements',
@@ -523,7 +648,7 @@ export const GUIDES: GuideArticle[] = [
         heading: 'Your statements never leave your phone',
         paragraphs: [
           'Many investment apps ask you to forward your monthly CAMS, CDSL, NSDL, or NPS PDFs — along with your PAN password — to their servers. GrowUrDhan works differently: everything happens privately right on your Android phone.',
-          'Once you save your family profiles in the app, GrowUrDhan can open standard password-protected statements automatically using each member’s PAN (or first name and birth date for NPS), without sending anything over the internet.',
+          'Once you save your family profiles in the app, GrowUrDhan opens standard password-protected statements automatically using each member’s PAN (or first name and birth date for NPS), without sending anything over the internet.',
         ],
       },
       {
@@ -557,7 +682,7 @@ export const GUIDES: GuideArticle[] = [
         bullets: [
           'Read-only access only: the app can never send, edit, move, or delete any email.',
           'Your Gmail sign-in permission is cleared from phone memory the moment you lock the app.',
-          'Clean statements update automatically; if a statement needs a custom password or review, it waits neatly in your Review Queue.',
+          'If you ever remove and later re-add a family member, Gmail Sync cleanly re-discovers their latest statements without touching anyone else’s records.',
         ],
       },
     ],
@@ -586,29 +711,6 @@ export const GUIDES: GuideArticle[] = [
     ],
   },
   {
-    id: 'd57-vault-and-recovery',
-    title: 'Why there is no cloud backup — and how to keep your Recovery Code PDF safe',
-    category: 'Privacy & Safety',
-    readTime: '2 min read',
-    summary:
-      'Your family’s wealth stays locked strictly on your phone so no outsider can ever hack a server to see it. Here is how your printable Recovery Code protects you.',
-    sections: [
-      {
-        heading: 'Private means nobody else holds a copy',
-        paragraphs: [
-          'GrowUrDhan does not store your family’s wealth on any cloud server and does not create cloud backups. Every PAN, folio number, loan, and rupee stays locked on your own phone.',
-        ],
-      },
-      {
-        heading: 'Save or print your 12-character Recovery Code',
-        paragraphs: [
-          'When you first set up GrowUrDhan, the app creates a unique Recovery Code (like XXXX-XXXX-XXXX) and lets you save it as a neat A4 PDF or print a copy to keep in your home file or locker.',
-          'Because GrowUrDhan has no cloud copy of your records, please keep that Recovery Code safe. Uninstalling the app or forgetting both your passcode and Recovery Code will permanently erase your saved records.',
-        ],
-      },
-    ],
-  },
-  {
     id: 'family-huf-nominees',
     title: 'Tracking Self, Spouse, Children, HUF & Nominees in one place',
     category: 'Family',
@@ -623,31 +725,10 @@ export const GUIDES: GuideArticle[] = [
         ],
       },
       {
-        heading: 'Spot missing nominees in seconds',
+        heading: 'Clean member management & nominee checks',
         paragraphs: [
-          'When you import monthly statements, GrowUrDhan automatically groups mutual funds under familiar Indian fund house names (like HDFC Mutual Fund or Nippon India Mutual Fund) and highlights which accounts have a nominee Registered and which ones are Not Registered — so your family never faces surprises later.',
-        ],
-      },
-    ],
-  },
-  {
-    id: 'honest-math-and-official-feeds',
-    title: 'Honest profit tracking & official Indian market prices',
-    category: 'Accuracy',
-    readTime: '2 min read',
-    summary:
-      'Why GrowUrDhan never guesses missing purchase prices and updates your shares and mutual funds using official NSE, BSE, and AMFI prices.',
-    sections: [
-      {
-        heading: 'Honest numbers, never fake profits',
-        paragraphs: [
-          'Sometimes an old Demat or mutual fund statement does not mention how much you originally paid. Instead of quietly assuming ₹0 cost and showing an inflated fake profit, GrowUrDhan clearly marks it as "Purchase Price Not Shown" until you enter it or import a statement that includes it.',
-        ],
-      },
-      {
-        heading: 'Official daily prices from Indian exchanges',
-        paragraphs: [
-          'Mutual fund NAVs refresh from official AMFI daily data and Indian shares refresh from official NSE and BSE daily closing prices — without sending your personal portfolio anywhere.',
+          'When you import monthly statements, GrowUrDhan groups mutual funds under familiar Indian fund house names (like HDFC Mutual Fund or Nippon India Mutual Fund) and highlights which accounts have a nominee Registered and which ones are Not Registered.',
+          'Need to remove a non-primary member? Deleting their profile cleanly removes only their own records while keeping every other family member’s data completely untouched.',
         ],
       },
     ],
@@ -658,9 +739,9 @@ export const FAQS: FaqItem[] = [
   {
     id: 'faq-1',
     group: 'Basics',
-    question: 'What investments and loans can my family track in GrowUrDhan?',
+    question: 'What investments, insurance, and loans can my family track in GrowUrDhan?',
     answer:
-      'You can track almost everything an Indian household owns or owes across 8 simple categories: Shares & ETFs, Mutual Funds, Gold & Sovereign Gold Bonds, Savings & Fixed Income (PPF, EPF, NPS, Sukanya Samriddhi, Bank FDs/RDs, Post Office schemes, RBI Bonds), Property & Real Estate, Cash & Bank Accounts, Special Investments (PMS, AIF, Unlisted Shares, ESOPs), and Loans (Home, Car, Education, Personal Loans with monthly EMI reminders).',
+      'GrowUrDhan covers 81 Indian financial products across 12 clear categories: Shares & ETFs, Mutual Funds, Gold & Precious Metals (Jewellery, Coins, Bars, Silver, Digital Gold, SGB, EGR), Bank Deposits (Regular, Tax-Saving, NRE/NRO/FCNR FDs, NBFC FDs, Bank & Post Office RDs/TDs), Government Savings & Pension (PPF, EPF, VPF, SSY, SCSS, POMIS, NSC, KVP, NPS, APY), Bonds (G-Sec, T-Bills, SDL, Corporate Bonds, NCDs, RBI Bonds), Real Estate & Property, Property Securities (REIT, SM REIT, InvIT), Alternative Investments (AIF, PMS, Unlisted, Pre-IPO, ESOP, RSU, P2P), Insurance & Annuities (Term, ULIP, Endowment, Money-Back, Whole Life, Pensions), Cash & Bank Accounts (Savings, Current, NRE/NRO/RFC, Wallets, Cash), and Loans (Home, LAP, Car, Education, Gold, Personal, Business, Credit Cards, BNPL, Overdraft).',
   },
   {
     id: 'faq-2',
@@ -685,17 +766,24 @@ export const FAQS: FaqItem[] = [
   },
   {
     id: 'faq-5',
-    group: 'Privacy & Safety',
-    question: 'Does GrowUrDhan back up my family’s data to the cloud?',
+    group: 'Privacy & Backup',
+    question: 'Can I back up my data or move it safely when I buy a new phone?',
     answer:
-      'No. To keep your household’s wealth truly private, GrowUrDhan stores everything strictly on your phone with no cloud account and no cloud backup. Please save or print your Recovery Code PDF during setup, because uninstalling the app or losing both your passcode and Recovery Code permanently deletes your saved data.',
+      'Yes! While GrowUrDhan still never uploads your wealth to our servers or Android Cloud Backup, you can turn on Optional Encrypted Backup in Settings and pick any folder you own (on your phone, SD card, USB drive, or personal synced folder). GrowUrDhan automatically saves your latest 5 encrypted backups, locked by 4 details — your Primary Email, Passcode, PAN, and Date of Birth. On a new phone, open Settings → Encrypted Backup & Restore, pick your backup file, verify those 4 details, preview what is inside, and restore everything cleanly.',
   },
   {
     id: 'faq-6',
-    group: 'Privacy & Safety',
-    question: 'Does the app ask for access to my SMS, contacts, or photos?',
+    group: 'Privacy & Backup',
+    question: 'How does GrowUrDhan protect my family’s privacy on my phone?',
     answer:
-      'No. GrowUrDhan never asks for your SMS messages, contacts, call logs, location, or photo gallery. It only uses the internet when fetching official NSE/BSE/AMFI daily prices or when you choose to run optional Gmail Sync. Fingerprint or face unlock is also optional and turned off by default.',
+      'GrowUrDhan never asks for SMS, contacts, photos, location, or general storage permissions. Screenshots and recent-app previews are blocked by default, repeated wrong passcodes automatically pause for a safety wait time, and you can hide all rupee amounts in one tap whenever someone is sitting beside you. Fingerprint or face unlock is also optional (off by default).',
+  },
+  {
+    id: 'faq-10',
+    group: 'Privacy & Backup',
+    question: 'What happens if I delete a family member and later add them back?',
+    answer:
+      'Deleting a non-primary family member removes only their own investments, accounts, goals, and statement records — leaving every other family member completely untouched. If you add them back later with Gmail Sync turned on, GrowUrDhan automatically discovers and imports their latest statements cleanly. Your primary Self profile and any parent assigned as a child’s guardian stay protected from accidental deletion.',
   },
   {
     id: 'faq-7',
@@ -724,7 +812,7 @@ export const LEGAL_DOCUMENTS: Record<LegalDocument['id'], LegalDocument> = {
   terms: {
     id: 'terms',
     title: 'Terms & Conditions',
-    versionTag: 'v2.1 · Republic of India',
+    versionTag: 'v2.2 · Republic of India',
     subtitle:
       'Simple, clear legal terms governing your use of the GrowUrDhan Android app and www.growurdhan.com.',
     sections: [
@@ -737,19 +825,20 @@ export const LEGAL_DOCUMENTS: Record<LegalDocument['id'], LegalDocument> = {
       {
         heading: '2. Record-Keeping App Only — Not Financial, Tax, or Legal Advice',
         paragraphs: [
-          'GrowUrDhan is strictly a private personal and family financial record-keeping app. GrowUrDhan is NOT a SEBI-registered investment adviser, portfolio manager, stockbroker, depository, Registrar & Transfer Agent (RTA), bank, or Chartered Accountant / tax-filing service. Nothing in the app or on this website is investment, financial, legal, or tax advice.',
+          'GrowUrDhan is strictly a private personal and family financial record-keeping app. GrowUrDhan is NOT a SEBI-registered investment adviser, portfolio manager, stockbroker, depository, Registrar & Transfer Agent (RTA), bank, insurer, or Chartered Accountant / tax-filing service. Nothing in the app or on this website is investment, financial, legal, or tax advice.',
         ],
       },
       {
-        heading: '3. Phone-Only Storage, No Cloud Backup & Data-Loss Warning',
+        heading: '3. Phone-Only Storage, Zero Cloud Servers & User-Controlled Encrypted Backup',
         paragraphs: [
-          'All family records, PAN/PRAN/CAS IDs, accounts, and investment history are stored strictly in encrypted storage on your Android phone. GrowUrDhan does not operate a cloud database for your household wealth and does not offer cloud backup or cloud restore. Uninstalling the app, clearing app storage, losing your phone, or losing both your Passcode and Offline Recovery Code (XXXX-XXXX-XXXX) will permanently erase your saved records.',
+          'All family records, PAN/PRAN/CAS IDs, accounts, insurance details, and investment history are stored strictly in encrypted local storage on your Android phone. GrowUrDhan operates no cloud database for your household wealth and disables automatic Android OS cloud backup.',
+          'You may optionally turn on Encrypted Backup & Restore in Settings to save automatic encrypted backups (retaining your latest 5 files) to a folder you choose on your device, SD card, USB drive, or personal storage. Each backup is encrypted using four primary credentials (Primary Email, Vault Passcode active when saved, PAN, and Date of Birth). Because GrowUrDhan never holds a copy of your data or credentials, losing your device without a valid encrypted backup and matching credentials — or losing both your Passcode and Offline Recovery Code — will permanently erase your records.',
         ],
       },
       {
         heading: '4. Device Security, Permissions & Google Play Billing',
         paragraphs: [
-          'GrowUrDhan protects your data on your phone with strong local encryption, optional screenshot blocking, optional fingerprint/face unlock (off by default), and a printable Offline Recovery Code PDF. GrowUrDhan does not request SMS, Contacts, Location, or general Storage permissions. Paid subscriptions are billed through Google Play as per Google Play policy.',
+          'GrowUrDhan protects your records on your phone with strong local encryption, crash-safe atomic saves, progressive wait timers after repeated wrong passcodes, default screenshot and recent-apps blocking, read-only account name and email display on the lock screen, optional fingerprint/face unlock (off by default), and a printable Offline Recovery Code PDF. GrowUrDhan does not request SMS, Contacts, Location, or general Storage permissions. Paid subscriptions are billed through Google Play as per Google Play policy.',
         ],
       },
       {
@@ -793,7 +882,7 @@ export const LEGAL_DOCUMENTS: Record<LegalDocument['id'], LegalDocument> = {
       {
         heading: '11. Limitation of Liability & Responsibility',
         paragraphs: [
-          'To the maximum extent permitted by law, GrowUrDhan’s total liability relating to use of the app shall not exceed the subscription fees actually paid by you in the 12 months before the claim (or ₹500 if on Free Forever or Trial). You remain responsible for having permission to enter any other family member’s personal details.',
+          'To the maximum extent permitted by law, GrowUrDhan’s total liability relating to use of the app shall not exceed the subscription fees actually paid by you in the 12 months before the claim (or ₹500 if on Free Forever or Trial). You remain responsible for having permission to enter any other family member’s personal details and for safeguarding your encrypted backups and recovery code.',
         ],
       },
       {
@@ -809,19 +898,20 @@ export const LEGAL_DOCUMENTS: Record<LegalDocument['id'], LegalDocument> = {
     title: 'Privacy Policy & Gmail Limited Use',
     versionTag: 'Aligned with Indian DPDP Act 2023 & Google API Policy',
     subtitle:
-      'How GrowUrDhan keeps your family’s financial life private on your phone and complies with Google’s Gmail security rules.',
+      'How GrowUrDhan keeps your family’s financial life private on your phone, secures optional folder backups, and complies with Google’s Gmail security rules.',
     sections: [
       {
         heading: '1. No Cloud Database & No Website Tracking',
         paragraphs: [
           'www.growurdhan.com is a simple informational website. It does not ask for your email, phone number, PAN, or financial files, and uses no advertising trackers.',
-          'Inside the GrowUrDhan Android app, all family member profiles, investments, loans, nominees, and goals are stored strictly on your own phone inside an encrypted local vault.',
+          'Inside the GrowUrDhan Android app, all family member profiles, investments, insurance policies, loans, nominees, and goals are stored strictly on your own phone inside an encrypted local database. Your primary name and email are shown read-only on the lock screen solely to identify your local vault.',
         ],
       },
       {
-        heading: '2. Strict Phone-Only Policy (No Cloud Backup)',
+        heading: '2. Zero Android Cloud Backup & Optional User-Controlled Folder Backup',
         paragraphs: [
-          'GrowUrDhan deliberately disables cloud backups for your financial vault. GrowUrDhan never receives a copy of your records and cannot reset forgotten passcodes or restore deleted vaults.',
+          'GrowUrDhan disables Android automatic cloud backup and never sends a copy of your wealth to any GrowUrDhan server.',
+          'If you turn on Encrypted Backup & Restore in Settings, encrypted backup files are written directly to the folder you pick via Android’s system folder picker (no broad storage permission required), protected by 4 personal details (Primary Email, Passcode, PAN, and Date of Birth). You remain in complete control of that folder at all times.',
         ],
       },
       {
@@ -857,7 +947,7 @@ export const LEGAL_DOCUMENTS: Record<LegalDocument['id'], LegalDocument> = {
     title: 'Open-Source Notices & Attributions',
     versionTag: 'Licences & Credits',
     subtitle:
-      'GrowUrDhan gratefully acknowledges the open-source libraries that help read Indian financial statements privately on your phone.',
+      'GrowUrDhan gratefully acknowledges the open-source libraries that help read Indian financial statements and secure your local database privately on your phone.',
     sections: [
       {
         heading: 'casparser — MIT License',
@@ -873,9 +963,9 @@ export const LEGAL_DOCUMENTS: Record<LegalDocument['id'], LegalDocument> = {
         ],
       },
       {
-        heading: 'Fonts & Android Components',
+        heading: 'Fonts, Local Encryption & Android Components',
         paragraphs: [
-          'Uses Plus Jakarta Sans (SIL Open Font License 1.1), JetBrains Mono (SIL Open Font License 1.1), and AndroidX Jetpack libraries (Apache License 2.0).',
+          'Uses Plus Jakarta Sans (SIL Open Font License 1.1), JetBrains Mono (SIL Open Font License 1.1), SQLCipher for Android (BSD-style licence), and AndroidX Jetpack libraries (Apache License 2.0).',
         ],
       },
     ],
@@ -894,6 +984,7 @@ export const LEGAL_DOCUMENTS: Record<LegalDocument['id'], LegalDocument> = {
         ],
         steps: [
           'Delete app data on your phone: Open Android Settings → Apps → GrowUrDhan → Storage → Clear Storage (or simply uninstall GrowUrDhan). This permanently erases all saved family records from your phone.',
+          'Delete any local encrypted backup files (if you enabled Backup): Open the backup folder you chose on your phone, SD card, or USB drive and delete the GrowUrDhan backup files.',
           'Delete your Recovery Code PDF: Delete any Recovery Code PDF you saved on your phone or shred any printed paper copy.',
           'Disconnect optional Gmail Sync (if you turned it on): Disconnect inside GrowUrDhan Settings → Gmail Sync before uninstalling, or remove permission anytime in Google Account → Security → Third-party apps & services.',
           'Cancel optional Pro Monthly plan (if subscribed): Open Google Play → Payments & Subscriptions → Subscriptions → GrowUrDhan and cancel as per Google Play policy.',
@@ -907,6 +998,7 @@ export function formatInrLakhs(lakhs: number, masked = false): string {
   if (masked) return '₹ •••••';
   const abs = Math.abs(lakhs);
   const sign = lakhs < 0 ? '-' : '';
+  if (abs === 0) return '₹0';
   if (abs >= 100) {
     return `${sign}₹${(abs / 100).toFixed(2)} Cr`;
   }

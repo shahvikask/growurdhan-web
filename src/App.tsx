@@ -5,11 +5,11 @@ import {
   ChevronDown,
   FileCheck2,
   Fingerprint,
+  FolderLock,
   KeyRound,
   Lock,
   Mail,
   RefreshCw,
-  ShieldAlert,
   ShieldCheck,
 } from 'lucide-react';
 import { Header } from './components/Header';
@@ -45,8 +45,8 @@ const APP_TOUR_DESTINATIONS: Array<{
   {
     id: 'portfolio',
     step: '02',
-    title: 'All 8 Investment Types',
-    summary: 'Shares, mutual funds, gold, PPF/FD, property, bank cash, and loans with official daily prices.',
+    title: '12 Categories · 81 Products',
+    summary: 'Shares, mutual funds, gold, bank FDs, PPF/NPS, bonds, property, insurance & loans.',
   },
   {
     id: 'statements',
@@ -72,7 +72,7 @@ const FAQ_GROUPS: Array<'All' | FaqItem['group']> = [
   'All',
   'Basics',
   'Statements & Gmail',
-  'Privacy & Safety',
+  'Privacy & Backup',
   'Pricing & Plans',
   'Availability',
 ];
@@ -214,9 +214,10 @@ export default function App() {
                   </h1>
 
                   <p className="text-base sm:text-[1.06rem] text-[#6B5E52] dark:text-[#9BB3C7] leading-relaxed max-w-[58ch]">
-                    Bring together mutual funds, shares, gold, PPF, fixed deposits, property, and
-                    loans for yourself, your spouse, children, and family HUF — safely stored right
-                    on your Android phone with no cloud account and no ads.
+                    Bring together mutual funds, shares, gold, bank deposits, PPF, bonds,
+                    insurance, property, and loans for yourself, your spouse, children, and family
+                    HUF — privately stored on your Android phone with optional encrypted folder
+                    backups, no cloud account, and no ads.
                   </p>
 
                   <div className="flex flex-wrap items-center gap-4 pt-1">
@@ -228,10 +229,10 @@ export default function App() {
                       <ArrowRight className="w-4 h-4" />
                     </a>
                     <a
-                      href="#sync-cas"
+                      href="#security"
                       className="inline-flex items-center justify-center px-3 py-3 text-sm font-semibold text-[#0F766E] dark:text-[#2DD4BF] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 min-h-[44px]"
                     >
-                      See how statement import works
+                      How private phone backup works
                     </a>
                   </div>
                 </div>
@@ -298,13 +299,13 @@ export default function App() {
             <div className="mt-12 lg:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-5 bg-white dark:bg-[#0C1C2C] border border-[#E3D9C8] dark:border-[#1C374F] rounded-2xl p-6">
               <div className="space-y-1">
                 <div className="font-mono tabular-nums text-2xl font-bold text-[#1C1917] dark:text-[#F5C14A]">
-                  8 Categories
+                  12 Categories
                 </div>
                 <div className="text-xs font-bold text-[#1C1917] dark:text-[#F4F7FB]">
-                  Everything Your Family Owns
+                  81 Indian Financial Products
                 </div>
                 <div className="text-xs text-[#6B5E52] dark:text-[#9BB3C7]">
-                  Shares, Mutual Funds, Gold, PPF/FD, Property, Bank Cash &amp; Loans
+                  Shares, MF, Gold, Bank FDs, Govt Schemes, Bonds, Property, Insurance &amp; Loans
                 </div>
               </div>
 
@@ -322,13 +323,13 @@ export default function App() {
 
               <div className="space-y-1">
                 <div className="font-mono tabular-nums text-2xl font-bold text-[#0F766E] dark:text-[#2DD4BF]">
-                  100% Private
+                  Phone + Backup
                 </div>
                 <div className="text-xs font-bold text-[#1C1917] dark:text-[#F4F7FB]">
-                  Stored Only on Your Phone
+                  Private &amp; Easy to Move Phones
                 </div>
                 <div className="text-xs text-[#6B5E52] dark:text-[#9BB3C7]">
-                  No cloud account, no ads, and no access to your SMS or contacts
+                  No cloud servers — optional encrypted folder backup keeps your latest 5 copies
                 </div>
               </div>
 
@@ -347,7 +348,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* SECTION 2: FAMILY OWNERSHIP, NOMINEES & 8 ASSET CATEGORIES */}
+        {/* SECTION 2: FAMILY OWNERSHIP, NOMINEES & ALL 12 ASSET CATEGORIES */}
         <section
           id="features"
           className="py-16 lg:py-24 bg-[#FBF8F2] dark:bg-[#0C1C2C] border-t border-[#E3D9C8] dark:border-[#1C374F]"
@@ -361,9 +362,9 @@ export default function App() {
                 Know who owns what, where it is kept, and whether a nominee is added.
               </h2>
               <p className="mt-3 text-base text-[#6B5E52] dark:text-[#9BB3C7] leading-relaxed">
-                Keep investments for yourself, your spouse, your children (with guardian details),
-                and your family HUF neatly separated — while seeing the combined family total
-                whenever you need it.
+                Keep investments, deposits, insurance policies, and loans neatly separated for
+                yourself, your spouse, your children (with guardian details), and your family HUF —
+                while seeing the combined family total whenever you need it.
               </p>
             </div>
 
@@ -375,15 +376,16 @@ export default function App() {
                     Interactive Family &amp; Nominee View
                   </h3>
                   <p className="mt-1.5 text-sm text-[#6B5E52] dark:text-[#9BB3C7] leading-relaxed">
-                    Every mutual fund shows its clear fund house name, nominee status clearly flags{' '}
+                    Every mutual fund shows its clear fund house name, financial accounts flag{' '}
                     <span className="font-semibold text-[#0F766E] dark:text-[#2DD4BF]">
                       Registered
                     </span>{' '}
                     versus{' '}
                     <span className="font-semibold text-[#B87D0B] dark:text-[#F5C14A]">
                       Not Registered
-                    </span>
-                    , and missing purchase prices are honestly marked instead of guessed.
+                    </span>{' '}
+                    nominees (while hiding nominee fields on physical homes and gold jewellery), and
+                    missing buy prices are marked honestly instead of guessed.
                   </p>
                 </div>
                 <FamilyCustodyExplorer />
@@ -395,12 +397,12 @@ export default function App() {
                     <RefreshCw className="w-5 h-5" />
                   </div>
                   <h3 className="text-lg font-bold text-[#1C1917] dark:text-[#F4F7FB]">
-                    Official Daily Prices &amp; Honest Numbers
+                    Official Daily Prices &amp; Clean Forms
                   </h3>
                   <p className="text-sm text-[#6B5E52] dark:text-[#9BB3C7] leading-relaxed">
-                    Your share and mutual fund values stay up to date using official daily prices
-                    from Indian markets — with accurate rupee totals and no made-up profits when an
-                    old statement is missing your buy price.
+                    Search across all 81 Indian financial products in one tap, type any bank or
+                    insurer name directly without cluttered dropdowns, and refresh share and mutual
+                    fund values using official Indian market prices.
                   </p>
                 </div>
 
@@ -410,12 +412,14 @@ export default function App() {
                     <dd className="font-semibold">Official AMFI Daily NAV</dd>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <dt className="text-[#6B5E52] dark:text-[#9BB3C7]">NSE Shares &amp; ETFs</dt>
-                    <dd className="font-semibold">Official NSE Daily Close</dd>
+                    <dt className="text-[#6B5E52] dark:text-[#9BB3C7]">NSE &amp; BSE Shares</dt>
+                    <dd className="font-semibold">Official Daily Closing Price</dd>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <dt className="text-[#6B5E52] dark:text-[#9BB3C7]">BSE Shares</dt>
-                    <dd className="font-semibold">Official BSE Daily Close</dd>
+                    <dt className="text-[#6B5E52] dark:text-[#9BB3C7]">Term Insurance</dt>
+                    <dd className="font-semibold text-[#0F766E] dark:text-[#2DD4BF]">
+                      Cover Tracked Separately
+                    </dd>
                   </div>
                   <div className="flex justify-between gap-2">
                     <dt className="text-[#6B5E52] dark:text-[#9BB3C7]">Missing Buy Price</dt>
@@ -427,15 +431,15 @@ export default function App() {
               </article>
             </div>
 
-            {/* All 8 Color-Coded Asset Categories */}
+            {/* All 12 Color-Coded Asset Categories */}
             <div className="space-y-5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="text-lg font-bold text-[#1C1917] dark:text-[#F4F7FB]">
-                  All 8 Family Wealth Categories
+                  All 12 Indian Wealth Categories (81 Products)
                 </h3>
                 <p className="text-xs text-[#6B5E52] dark:text-[#9BB3C7]">
-                  Simple, easy forms tailored to each investment — enter grams for gold, balance
-                  for PPF, or EMI date for loans
+                  Quick product search · Tailored forms for every Indian deposit, scheme, policy,
+                  and loan
                 </p>
               </div>
 
@@ -447,16 +451,16 @@ export default function App() {
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2 min-w-0">
                           <span
                             className="w-2.5 h-2.5 rounded-full shrink-0"
                             style={{ backgroundColor: cat.colorHex }}
                           />
-                          <h4 className="text-sm font-bold text-[#1C1917] dark:text-[#F4F7FB]">
+                          <h4 className="text-sm font-bold text-[#1C1917] dark:text-[#F4F7FB] truncate">
                             {cat.label}
                           </h4>
                         </div>
-                        <span className="text-[11px] font-medium text-[#6B5E52] dark:text-[#9BB3C7]">
+                        <span className="text-[11px] font-medium text-[#6B5E52] dark:text-[#9BB3C7] shrink-0">
                           {cat.valuationMode}
                         </span>
                       </div>
@@ -489,8 +493,8 @@ export default function App() {
               </h2>
               <p className="mt-3 text-base text-[#6B5E52] dark:text-[#9BB3C7] leading-relaxed">
                 Pick PDF statements from your phone or turn on optional read-only Gmail Sync to
-                fetch them automatically. Every PDF opens privately inside your phone and never
-                counts the same investment twice.
+                fetch them automatically. Every PDF opens privately inside your phone, avoids
+                duplicate counting, and keeps each family member’s records cleanly separated.
               </p>
             </div>
 
@@ -528,7 +532,8 @@ export default function App() {
                 <h3 className="text-base font-bold">Zero Double-Counting</h3>
                 <p className="text-xs text-[#6B5E52] dark:text-[#9BB3C7] leading-relaxed">
                   Importing both CAMS and CDSL won’t duplicate your mutual funds. Older statements
-                  are automatically skipped, and messy registrar codes are cleaned up for easy reading.
+                  are automatically skipped, and messy registrar codes are cleaned up for easy
+                  reading.
                 </p>
               </article>
 
@@ -537,10 +542,11 @@ export default function App() {
                   <span>Step 4 · Organise</span>
                   <Lock className="w-4 h-4" />
                 </div>
-                <h3 className="text-base font-bold">Updated &amp; Nominees Checked</h3>
+                <h3 className="text-base font-bold">Updated &amp; Isolated Per Member</h3>
                 <p className="text-xs text-[#6B5E52] dark:text-[#9BB3C7] leading-relaxed">
-                  Verified statements update each family member’s portfolio and nominee status
-                  automatically. Only items needing your confirmation wait in a simple Review screen.
+                  Verified statements update each member’s accounts and nominee status cleanly. If
+                  you ever delete and re-add a member, their statements re-sync without touching
+                  anyone else.
                 </p>
               </article>
             </div>
@@ -599,7 +605,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* SECTION 4: PHONE-ONLY PRIVACY & SAFETY */}
+        {/* SECTION 4: COMPLETE FAMILY PRIVACY & OPTIONAL ENCRYPTED FOLDER BACKUP */}
         <section
           id="security"
           className="py-16 lg:py-24 bg-[#07131F] text-[#F4F7FB] border-t border-[#1C374F]"
@@ -609,62 +615,64 @@ export default function App() {
               <div className="lg:col-span-7 flex flex-col justify-between gap-8">
                 <div>
                   <p className="text-xs font-semibold text-[#F5C14A] mb-2">
-                    03 · Complete Family Privacy
+                    03 · Private Storage &amp; Safe Phone Transfer
                   </p>
                   <h2 className="text-[clamp(1.85rem,3.1vw,2.6rem)] font-extrabold tracking-[-0.03em] leading-tight text-white">
-                    Locked safely on your phone. Never uploaded to any cloud.
+                    Locked on your phone — with optional encrypted backups you control.
                   </h2>
                   <p className="mt-3 text-base text-[#9BB3C7] leading-relaxed max-w-[58ch]">
-                    Your family’s wealth is deeply personal. GrowUrDhan keeps every PAN, folio,
-                    loan, and rupee locked right inside your Android phone — with no GrowUrDhan
-                    account, no cloud servers, and no sneaky phone permissions.
+                    GrowUrDhan never uploads your household’s wealth to any cloud server or Google
+                    Cloud backup. Want peace of mind when switching phones? Turn on automatic
+                    encrypted backups to any folder you choose.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="rounded-xl bg-[#0C1C2C] border border-[#1C374F] p-5 space-y-2">
                     <div className="flex items-center gap-2 text-sm font-bold text-white">
+                      <FolderLock className="w-4 h-4 text-[#2DD4BF]" />
+                      <span>Automatic Encrypted Folder Backup</span>
+                    </div>
+                    <p className="text-xs text-[#9BB3C7] leading-relaxed">
+                      Pick any folder on your phone, SD card, or USB drive in Settings. GrowUrDhan
+                      automatically saves after every update and keeps your latest 5 backups safely
+                      encrypted.
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl bg-[#0C1C2C] border border-[#1C374F] p-5 space-y-2">
+                    <div className="flex items-center gap-2 text-sm font-bold text-white">
+                      <FileCheck2 className="w-4 h-4 text-[#F5C14A]" />
+                      <span>4-Detail Protection &amp; Easy Restore</span>
+                    </div>
+                    <p className="text-xs text-[#9BB3C7] leading-relaxed">
+                      Every backup is locked with 4 personal details — Primary Email, Passcode,
+                      PAN, and Date of Birth. Preview contents and restore cleanly on a new phone
+                      anytime.
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl bg-[#0C1C2C] border border-[#1C374F] p-5 space-y-2">
+                    <div className="flex items-center gap-2 text-sm font-bold text-white">
                       <KeyRound className="w-4 h-4 text-[#F5C14A]" />
-                      <span>Bank-Grade Phone Lock</span>
+                      <span>Smart Lock &amp; Printable Recovery Code</span>
                     </div>
                     <p className="text-xs text-[#9BB3C7] leading-relaxed">
-                      All your family’s records are encrypted with your personal passcode and
-                      protected by your Android phone’s built-in security hardware.
+                      Crash-safe local database, automatic wait timers after repeated wrong
+                      passcodes, read-only name &amp; email on the lock screen, plus a printable
+                      Recovery Code PDF.
                     </p>
                   </div>
 
                   <div className="rounded-xl bg-[#0C1C2C] border border-[#1C374F] p-5 space-y-2">
                     <div className="flex items-center gap-2 text-sm font-bold text-white">
-                      <ShieldAlert className="w-4 h-4 text-[#FB7185]" />
-                      <span>Zero Cloud Backup by Design</span>
-                    </div>
-                    <p className="text-xs text-[#9BB3C7] leading-relaxed">
-                      Because we never keep a copy in the cloud, nobody can hack a server to see
-                      your wealth. Remember: uninstalling the app permanently removes your local
-                      records.
-                    </p>
-                  </div>
-
-                  <div className="rounded-xl bg-[#0C1C2C] border border-[#1C374F] p-5 space-y-2">
-                    <div className="flex items-center gap-2 text-sm font-bold text-white">
-                      <FileCheck2 className="w-4 h-4 text-[#2DD4BF]" />
-                      <span>Printable Recovery Code PDF</span>
-                    </div>
-                    <p className="text-xs text-[#9BB3C7] leading-relaxed">
-                      During setup, save or print your unique 12-character Recovery Code PDF to
-                      keep in a safe home file in case you ever forget your passcode.
-                    </p>
-                  </div>
-
-                  <div className="rounded-xl bg-[#0C1C2C] border border-[#1C374F] p-5 space-y-2">
-                    <div className="flex items-center gap-2 text-sm font-bold text-white">
-                      <Fingerprint className="w-4 h-4 text-[#F5C14A]" />
+                      <Fingerprint className="w-4 h-4 text-[#2DD4BF]" />
                       <span>Everyday Privacy Controls</span>
                     </div>
                     <p className="text-xs text-[#9BB3C7] leading-relaxed">
-                      One-tap Hide Balances (<span className="font-mono">₹ •••••</span>) when
-                      others are nearby, automatic lock timer, screenshot blocking, and optional
-                      fingerprint or face unlock.
+                      Screenshots and recent-app previews are blocked by default, one-tap Hide
+                      Balances (<span className="font-mono">₹ •••••</span>) shields amounts in
+                      public, and fingerprint unlock is opt-in.
                     </p>
                   </div>
                 </div>
@@ -689,11 +697,11 @@ export default function App() {
                   <div className="absolute bottom-0 inset-x-0 p-6 space-y-2.5">
                     <p className="text-xs font-semibold text-[#F5C14A]">No Intrusive Permissions</p>
                     <p className="text-sm font-semibold text-white leading-snug">
-                      Only uses the internet to fetch official NSE, BSE &amp; AMFI daily prices and
-                      optional read-only Gmail Sync.
+                      Even encrypted folder backups use Android’s built-in picker — zero broad
+                      storage permissions required.
                     </p>
                     <p className="text-xs text-[#9BB3C7]">
-                      No SMS Access · No Contacts · No Photos · No Location · No Cloud Copy
+                      No SMS · No Contacts · No Photos · No Location · No GrowUrDhan Cloud Server
                     </p>
                   </div>
                 </div>
@@ -756,14 +764,16 @@ export default function App() {
                   </div>
                   <h3 className="mt-2 text-base font-bold">Free Forever</h3>
                   <p className="mt-2 text-sm text-[#6B5E52] dark:text-[#9BB3C7] leading-relaxed">
-                    Complete ad-free family wealth tracking with unlimited manual entries, simple
-                    spreadsheet imports, and official daily market prices.
+                    Complete ad-free family wealth tracking across all 12 categories with unlimited
+                    manual entries, encrypted folder backups, and official daily prices.
                   </p>
                 </div>
                 <ul className="space-y-2 pt-5 border-t border-[#E3D9C8] dark:border-[#1C374F] text-sm text-[#1C1917] dark:text-[#F4F7FB]">
                   <li>3 free manual PDF imports every Financial Year (Apr–Mar)</li>
-                  <li>Unlimited manual holdings, Family profiles &amp; Goals</li>
-                  <li className="text-[#6B5E52] dark:text-[#9BB3C7]">Automatic Gmail Sync not included</li>
+                  <li>Unlimited manual holdings, Family profiles &amp; Backups</li>
+                  <li className="text-[#6B5E52] dark:text-[#9BB3C7]">
+                    Automatic Gmail Sync not included
+                  </li>
                 </ul>
               </article>
 
@@ -889,8 +899,8 @@ export default function App() {
                   Easy guides to help your family get started.
                 </h2>
                 <p className="text-base text-[#6B5E52] dark:text-[#9BB3C7] leading-relaxed">
-                  Short, jargon-free answers explaining how statement imports, optional Gmail Sync,
-                  duplicate checks, nominees, and your Recovery Code work.
+                  Short, jargon-free answers explaining encrypted folder backups, all 12 wealth
+                  categories, statement imports, optional Gmail Sync, and nominee checks.
                 </p>
               </div>
 
@@ -1028,7 +1038,7 @@ export default function App() {
               <BrandWordmark />
               <p className="text-sm text-[#6B5E52] dark:text-[#9BB3C7] leading-relaxed">
                 One private place on your Android phone to organise your entire family’s
-                investments, loans, and nominees.
+                investments, insurance, loans, and nominees.
               </p>
               <div className="text-xs font-mono text-[#6B5E52] dark:text-[#9BB3C7]">
                 www.growurdhan.com
@@ -1045,12 +1055,17 @@ export default function App() {
                 </li>
                 <li>
                   <a href="#features" className="hover:text-[#0F766E] dark:hover:text-[#F5C14A]">
-                    Family &amp; 8 Asset Categories
+                    12 Categories &amp; 81 Products
                   </a>
                 </li>
                 <li>
                   <a href="#sync-cas" className="hover:text-[#0F766E] dark:hover:text-[#F5C14A]">
                     Statement Import &amp; Gmail Sync
+                  </a>
+                </li>
+                <li>
+                  <a href="#security" className="hover:text-[#0F766E] dark:hover:text-[#F5C14A]">
+                    Privacy &amp; Encrypted Backup
                   </a>
                 </li>
                 <li>
@@ -1129,8 +1144,9 @@ export default function App() {
                 Important Note:
               </strong>{' '}
               GrowUrDhan is a private family financial record-keeping app for adults aged 18+. It is
-              not a SEBI-registered investment adviser, broker, bank, or Chartered Accountant /
-              tax-filing service, and does not provide financial, investment, legal, or tax advice.
+              not a SEBI-registered investment adviser, broker, bank, insurer, or Chartered
+              Accountant / tax-filing service, and does not provide financial, investment, legal, or
+              tax advice.
             </p>
             <p>
               All names, account numbers, and rupee amounts shown in the interactive preview are

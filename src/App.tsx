@@ -17,6 +17,8 @@ import { BrandWordmark } from './components/BrandMark';
 import { MobileAppSimulator, type AppDestination } from './components/MobileAppSimulator';
 import { FamilyCustodyExplorer } from './components/FamilyCustodyExplorer';
 import { DocumentModal } from './components/DocumentModal';
+import { ComingSoonPage } from './components/ComingSoonPage';
+import { resolveSiteMode } from './config/siteMode';
 import {
   ASSET_CATEGORIES,
   FAQS,
@@ -117,6 +119,11 @@ export default function App() {
   const [vaultImgError, setVaultImgError] = useState(false);
   const [deskImgError, setDeskImgError] = useState(false);
 
+  const siteMode = useMemo(
+    () => resolveSiteMode(typeof window !== 'undefined' ? window.location.search : ''),
+    []
+  );
+
   // Sync Tailwind v4 .dark class on <html>
   useEffect(() => {
     const root = document.documentElement;
@@ -126,6 +133,13 @@ export default function App() {
       root.classList.remove('dark');
     }
   }, [theme]);
+
+  useEffect(() => {
+    document.title =
+      siteMode === 'coming-soon'
+        ? 'GrowUrDhan — Coming Soon | Private Family Wealth Tracker'
+        : 'GrowUrDhan — Private Family Wealth Tracker for Indian Households';
+  }, [siteMode]);
 
   // Deep-link hash routing for Legal & Guides (#terms, #privacy, #open-source, #delete-account, #guides/<id>)
   useEffect(() => {
@@ -186,6 +200,19 @@ export default function App() {
   const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
 
   const currentQuota = QUOTA_SCENARIOS[quotaScenario];
+
+  if (siteMode === 'coming-soon') {
+    return (
+      <>
+        <ComingSoonPage
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onOpenLegal={openLegalDoc}
+        />
+        <DocumentModal guide={activeGuide} legal={activeLegal} onClose={closeModal} />
+      </>
+    );
+  }
 
   return (
     <div

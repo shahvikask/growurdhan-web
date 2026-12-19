@@ -1,9 +1,9 @@
 /**
  * Temporary pre-launch switch for www.growurdhan.com.
- * Set MAINTENANCE_COMING_SOON_MODE to false when the Android app is ready for release
- * to restore the full product website immediately.
+ * Set MAINTENANCE_COMING_SOON_MODE to true to show the temporary maintenance / coming-soon page,
+ * or false to serve the full live product website.
  */
-export const MAINTENANCE_COMING_SOON_MODE = true;
+export const MAINTENANCE_COMING_SOON_MODE = false;
 
 export type SiteViewMode = 'coming-soon' | 'live';
 

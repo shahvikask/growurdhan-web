@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MAINTENANCE_COMING_SOON_MODE, resolveSiteMode } from './siteMode';
 
-test('defaults to coming-soon mode while temporary maintenance is active', () => {
-  assert.equal(MAINTENANCE_COMING_SOON_MODE, true);
-  assert.equal(resolveSiteMode(''), 'coming-soon');
+test('defaults to live mode once temporary maintenance is turned off', () => {
+  assert.equal(MAINTENANCE_COMING_SOON_MODE, false);
+  assert.equal(resolveSiteMode(''), 'live');
 });
 
 test('supports internal live preview query parameter', () => {
